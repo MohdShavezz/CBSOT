@@ -1,0 +1,72 @@
+
+/* CreateProduct */
+form {
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #f4f6f9;
+    border-radius: 10px;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+form button {
+    width: 100%;
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ProductList */
+h2 {
+    text-align: center;
+    color: #222;
+}
+
+input[type="search"] {
+    display: block;
+    width: 90%;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+ul div {
+    list-style: none;
+    padding: 15px;
+    background: #f4f6f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0001;
+}
+
+ul li {
+    list-style: none;
+    line-height: 2;
+}
+
+ul img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    margin-top: 10px;
+}
