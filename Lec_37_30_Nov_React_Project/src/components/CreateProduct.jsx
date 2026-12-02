@@ -32,6 +32,12 @@ const CreateProduct = () => {
 
     }
 
+    function handleDelete(prodId) {
+        const prods=products.filter(p=>p.id!=prodId)
+        setProducts(prods)
+        localStorage.setItem('products',JSON.stringify(prods))
+    }
+
     return (
         <div>
             <form onSubmit={handleSubmit}>
@@ -43,7 +49,11 @@ const CreateProduct = () => {
             </form>
 
 
-            <ProductList products={products} setProducts={setProducts} />
+            <ProductList
+                products={products}
+                setProducts={setProducts}
+                handleDelete={handleDelete}
+            />
         </div>
 
 

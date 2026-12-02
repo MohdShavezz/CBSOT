@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const ProductList = ({ products, setProducts }) => {
+const ProductList = ({ products, setProducts,handleDelete }) => {
 
     const [searchItem, setSearchItem] = useState('')
 
@@ -30,19 +30,46 @@ const ProductList = ({ products, setProducts }) => {
     return (
         <div>
             <h2>Products List:</h2>
-            <input type="search" placeholder='search..' onChange={handleChange} />
-            <ul>
 
-                {
-                    filteredData.map((data) => (
-                        <div key={data.id}>
-                            <li key={data.id}>{data?.productname} {data?.price} {data?.description} <img src={data?.photo} alt={data?.productname} width={100} /></li>
-                        </div>
-                    ))
-                }
-            </ul>
+            <input
+                type="search"
+                placeholder="Search..."
+                onChange={handleChange}
+            />
+
+            <table border="1" style={{margin:'auto',textAlign:'center'}} >
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Description</th>
+                        <th>Photo</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {filteredData.map((data) => (
+                        <tr key={data.id}>
+                            <td>{data.id}</td>
+                            <td>{data?.productname}</td>
+                            <td>{data?.price}</td>
+                            <td>{data?.description}</td>
+                            <td>
+                                <img
+                                    src={data?.photo}
+                                    alt={data?.productname}
+                                    width="100"
+                                />
+                            </td>
+                            <td><button onClick={()=>handleDelete(data.id)}>Delete</button></td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
-    )
+    );
 }
 
 export default ProductList
